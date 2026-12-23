@@ -52,7 +52,9 @@ Programs a Wi-Fi Simple Configuration (WSC) NDEF on the NFC chip that can be sca
 
 `xinfc-wsc <i2c bus> <nfc chip i2c address> <network ssid> <network password> <network encryption>`
 
-The network encryption is the same used by OpenWRT's `/etc/config/wireless`. Run `xinfc-wsc` without any arguments to see the full list of available encryption methods (some are not supported):
+The network encryption is the same used by OpenWRT's `/etc/config/wireless`. Run `xinfc-wsc` without any arguments to see the full list of available encryption methods (some are not supported).
+
+**Experimental WPA3 note:** `sae` and `sae-mixed` are encoded using the WPA3-SAE value from a Wi-Fi EasyMesh extension (0x0040), with `sae-mixed` represented as 0x0060 (WPA2-PSK + SAE). These values are not defined as WPA3 authentication types by the base WSC 2.0.8 specification, so NFC reader compatibility is not guaranteed. WPA3 Enterprise remains unsupported. Existing WPA2 modes are unchanged.
 
 ```
 ./xinfc-wsc 0 0x57 TestTests test1234 sae-mixed
