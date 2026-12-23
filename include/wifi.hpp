@@ -46,7 +46,12 @@ enum wifi_auth
     wifi_auth_wpa_enterprise    = 0x08,
     wifi_auth_wpa2_enterprise   = 0x10,
     wifi_auth_wpa2_personal     = 0x20,
+    // Experimental WPA3-SAE value used by the Wi-Fi EasyMesh extension.
+    // Not part of the base WSC 2.0.8 Authentication Types table.
+    wifi_auth_wpa3_personal     = 0x40,
     wifi_auth_wpa_wpa2_personal = wifi_auth_wpa_personal | wifi_auth_wpa2_personal,
+    // Experimental WPA2-PSK + WPA3-SAE transition representation.
+    wifi_auth_wpa2_wpa3_personal = wifi_auth_wpa2_personal | wifi_auth_wpa3_personal,
 };
 
 struct wifi_str
