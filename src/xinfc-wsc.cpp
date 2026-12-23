@@ -437,20 +437,24 @@ bool select_encryption_mode(
     if (mode == wifi_str::sae())
     {
         std::cerr
-            << "Error: WPA3 encryption modes not supported!"
+            << "Warning: WPA3-SAE uses an experimental WSC authentication value; "
+            << "reader compatibility is not guaranteed."
             << std::endl;
 
-        return false;
+        out_crypt = wifi_crypt_aes;
+        out_auth = wifi_auth_wpa3_personal;
+        return true;
     }
 
     if (mode == wifi_str::sae_mixed())
     {
         std::cerr
-            << "Warning: Mixed WPA2/WPA3 will be announced as WPA2!"
+            << "Warning: WPA2/WPA3 transition mode uses an experimental WSC "
+            << "authentication value; reader compatibility is not guaranteed."
             << std::endl;
 
         out_crypt = wifi_crypt_aes;
-        out_auth = wifi_auth_wpa2_personal;
+        out_auth = wifi_auth_wpa2_wpa3_personal;
         return true;
     }
 
